@@ -2,11 +2,7 @@
 #include <vector>
 #include <cstdint>
 #include <string>
-//#include "participant_1.h" 
-//#include "participant_2.h" 
-//#include "participant_3.h" 
-//#include "participant_4.h" 
-//#include "participant_5.h" 
+#include "Arithmetic.h"
 
 struct Algorithm {
     std::string name;
@@ -16,10 +12,6 @@ struct Algorithm {
 
 inline std::vector<Algorithm> GetAlgorithms() {
     return {
-        //{"Huffman",    huffman_compress,    huffman_decompress},
-        //{"LZ77",       lz77_compress,       lz77_decompress},
-       // {"DEFLATE",    deflate_compress,    deflate_decompress},
-        //{"Arithmetic", arithmetic_compress, arithmetic_decompress},
-       // {"T", T_compress, T_decompress}
+        {"Arithmetic", arithmetic_compress, arithmetic_decompress},
     };
 }
