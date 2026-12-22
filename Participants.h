@@ -2,11 +2,11 @@
 #include <vector>
 #include <cstdint>
 #include <string>
-#include "Arithmetic.h"
-
-#include "Haffman.h"
-#include "Deflate.h"
-#include "RLE.h"
+#include "Arithmetic.h" 
+#include "Haffman.h" 
+#include "LZ77.h" 
+#include "deflate.h" 
+#include "RLE.h" 
 
 struct Algorithm {
     std::string name;
@@ -14,11 +14,13 @@ struct Algorithm {
     std::vector<uint8_t> (*decompress)(const std::vector<uint8_t>&);
 };
 
+
 inline std::vector<Algorithm> GetAlgorithms() {
     return {
+        {"Haffman",    haffman_compress,    haffman_decompress},
+        {"LZ77",       lz77_compress,       lz77_decompress},
+       {"DEFLATE",    deflate_compress,    deflate_decompress},
         {"Arithmetic", arithmetic_compress, arithmetic_decompress},
-        {"Haffman", haffman_compress, haffman_decompress},
-        {"DEFLATE", deflate_compress, deflate_decompress},
-        {"RLE", rle_compress, rle_decompress},
+        {"RLE", rle_compress, rle_decompress}
     };
 }
