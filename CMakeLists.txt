@@ -5,7 +5,14 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
-add_executable(dz_po_plusam main.cpp Arithmetic.cpp Haffman.cpp Deflate.cpp RLE.cpp)
+add_executable(dz_po_plusam
+    main.cpp
+    Arithmetic.cpp
+    Haffman.cpp
+    LZ77.cpp
+    deflate.cpp
+    RLE.cpp
+)
 
 target_compile_features(dz_po_plusam PRIVATE cxx_std_17)
 
@@ -14,3 +21,4 @@ if(MSVC)
 else()
     target_compile_options(dz_po_plusam PRIVATE -Wall -Wextra -Wpedantic -O2)
 endif()
+
